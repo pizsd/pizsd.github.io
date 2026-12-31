@@ -496,3 +496,31 @@ body > .sitebg #background-canvas {
     background: var(--background);
   }
 }
+
+/* Official Go gopher wiki card: clean Go-blue background with readable white text */
+.wiki-card[href="/wiki/go/"] .wiki-card-cover {
+  background: linear-gradient(180deg, #166d8f 0%, #0b2c3d 100%);
+}
+
+.wiki-card[href="/wiki/go/"] .wiki-card-cover > img {
+  object-fit: contain !important;
+  object-position: center 22% !important;
+  padding: 24px 32px 104px;
+  box-sizing: border-box;
+}
+
+.wiki-card[href="/wiki/go/"] .wiki-card-info {
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 28, 40, 0.72) 55%, rgba(8, 28, 40, 0.9) 100%) !important;
+}
+
+.wiki-card[href="/wiki/go/"] .wiki-card-info,
+.wiki-card[href="/wiki/go/"] .wiki-card-info .headline,
+.wiki-card[href="/wiki/go/"] .wiki-card-info .wiki-tags span,
+.wiki-card[href="/wiki/go/"] .wiki-card-info .project-name,
+.wiki-card[href="/wiki/go/"] .wiki-card-info .project-subtitle {
+  color: #ffffff !important;
+}
+
+.wiki-card[href="/wiki/go/"] .project-icon {
+  background: rgba(255, 255, 255, 0.92);
+}
