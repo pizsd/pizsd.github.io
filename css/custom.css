@@ -1,0 +1,498 @@
+body > .sitebg {
+  background-color: var(--background);
+  background-image: none;
+  overflow: hidden;
+}
+
+:root {
+  color-scheme: light;
+  /* 明暗主题渐变过渡的时长与缓动（由 theme-toggle.js 临时挂载 .theme-transition 触发） */
+  --theme-transition-duration: 0.5s;
+  --theme-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(71, 85, 105, 0.28);
+  --scrollbar-thumb-hover: rgba(51, 65, 85, 0.44);
+  --scrollbar-corner: transparent;
+  --scrollbar-size: 6px;
+}
+
+/* 文章正文：降低文字颜色深度，增加行间距 */
+.md-text.content {
+  color: var(--text-p1);
+  line-height: 1.8;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(226, 232, 240, 0.22);
+  --scrollbar-thumb-hover: rgba(226, 232, 240, 0.38);
+  --scrollbar-corner: transparent;
+  --scrollbar-size: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(226, 232, 240, 0.22);
+    --scrollbar-thumb-hover: rgba(226, 232, 240, 0.38);
+    --scrollbar-corner: transparent;
+    --scrollbar-size: 6px;
+  }
+}
+
+* {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track-piece {
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+body > .sitebg .siteblur,
+body > .sitebg .siteblur:hover {
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.55), transparent 30rem),
+    linear-gradient(rgba(247, 250, 252, 0.58), rgba(247, 250, 252, 0.74));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body > .sitebg #background-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.l_body .l_left {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.l_body .l_left .leftbar-container,
+.l_body.content article.md-text.content {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: saturate(110%) blur(4px);
+  -webkit-backdrop-filter: saturate(110%) blur(4px);
+}
+
+/* 侧边栏磨砂：浅色与深色统一使用同一模糊强度，避免切换主题时一深一浅不够协调 */
+.l_body .l_left .leftbar-container {
+  backdrop-filter: saturate(120%) blur(16px);
+  -webkit-backdrop-filter: saturate(120%) blur(16px);
+}
+
+.l_body.content article.md-text.content {
+  border-radius: 18px;
+}
+
+.navbar.top .navbar-blur {
+  text-shadow: 0 0 2px var(--bg-a75);
+}
+
+.navbar.top .navbar-blur nav a:not(.active, :hover) {
+  filter: none;
+}
+
+/* 导航链接在胶囊条内垂直居中，并针对衬线字体做光学微调。
+   默认 overflow: scroll visible 会让横向滚动条轨道常驻（即使内容未溢出），
+   占掉约 11px 高度，导致整行导航贴顶；改为 auto visible 按需滚动。 */
+.navbar.top .navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto visible;
+}
+
+.navbar.top .navbar-blur nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar.top .navbar-blur nav a {
+  padding: 4px 12px 4px;
+}
+
+:root[data-theme="light"] {
+  --top-nav-link: rgba(51, 65, 85, 0.88);
+  --top-nav-hover: #0f172a;
+  --side-menu-link: rgba(71, 85, 105, 0.88);
+  --side-menu-hover: #0f172a;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --top-nav-link: rgba(51, 65, 85, 0.88);
+    --top-nav-hover: #0f172a;
+    --side-menu-link: rgba(71, 85, 105, 0.88);
+    --side-menu-hover: #0f172a;
+  }
+}
+
+.navbar.top .navbar-blur nav a {
+  color: var(--top-nav-link, var(--text-p1));
+}
+
+/* 顶部导航栏悬浮与选中保持一致：淡蓝背景、无阴影 */
+.navbar.top .navbar-blur nav a:hover,
+.navbar.top .navbar-blur nav a.active {
+  background: var(--theme-a10);
+  box-shadow: none;
+  color: var(--top-nav-hover, var(--text));
+}
+
+/* Stellar 1.44 侧边栏菜单项类名为 ui-collection__item（选中态 is-active） */
+.nav-area .menu .ui-collection__item {
+  color: var(--side-menu-link, var(--text-p3));
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* 侧边栏导航悬浮/选中与顶部导航栏选中样式一致：淡蓝背景、无阴影 */
+.nav-area .menu .ui-collection__item:hover,
+.nav-area .menu .ui-collection__item.is-active,
+.nav-area .menu .ui-collection__item.is-active:hover {
+  background: var(--theme-a10);
+  box-shadow: none;
+  color: var(--side-menu-hover, var(--text-p1));
+}
+
+/* 底部翻页条：选中页与鼠标悬浮时，与顶部导航栏的选中/悬浮态同色
+   （淡主题色背景 + --top-nav-hover 文字色，深色模式回退到 --text）。 */
+.paginator-wrap .page-number,
+.paginator-wrap .extend {
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.paginator-wrap a.page-number:hover,
+.paginator-wrap .page-number.current,
+.paginator-wrap a.extend:hover {
+  background: var(--theme-a10);
+  box-shadow: none;
+  color: var(--top-nav-hover, var(--text));
+}
+
+.l_left .leftbar-container {
+  position: relative;
+}
+
+.l_left footer.footer {
+  padding-right: 44px;
+}
+
+.theme-toggle {
+  --theme-toggle-translate-y: 0px;
+  --theme-toggle-scale: 1;
+  position: absolute;
+  right: var(--gap-base, 1rem);
+  bottom: 1rem;
+  z-index: 2;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-a50);
+  box-shadow: 0 1px 6px var(--text-a10);
+  color: var(--text-p2);
+  cursor: pointer;
+  place-items: center;
+  transform: translateY(var(--theme-toggle-translate-y)) scale(var(--theme-toggle-scale));
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover {
+  --theme-toggle-translate-y: -1px;
+  background: var(--bg-a100);
+  box-shadow: 0 2px 10px var(--text-a20);
+  color: var(--theme);
+}
+
+.theme-toggle:active,
+.theme-toggle.is-toggling {
+  --theme-toggle-scale: 0.92;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.theme-toggle-icon-sun {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.65);
+}
+
+:root[data-theme="dark"] .theme-toggle-icon-moon {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.65);
+}
+
+:root[data-theme="dark"] .theme-toggle-icon-sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle-icon-moon {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.65);
+  }
+
+  :root:not([data-theme]) .theme-toggle-icon-sun {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* 明暗主题切换：切换瞬间给全站挂上 .theme-transition，让所有与配色相关的属性
+   （文字、背景、边框、阴影、滤镜、磨砂与遮罩）一起做 0.5s 的渐变过渡，
+   而不是原来的圆形扩散遮罩。类名只在切换过程中存在，不影响日常交互动效。
+   主题按钮自身除外，它保留原有更快的图标旋转/淡入淡出。 */
+:root.theme-transition,
+:root.theme-transition *:not(.theme-toggle, .theme-toggle *),
+:root.theme-transition *:not(.theme-toggle, .theme-toggle *)::before,
+:root.theme-transition *:not(.theme-toggle, .theme-toggle *)::after {
+  transition:
+    color var(--theme-transition-duration) var(--theme-transition-easing),
+    fill var(--theme-transition-duration) var(--theme-transition-easing),
+    stroke var(--theme-transition-duration) var(--theme-transition-easing),
+    background-color var(--theme-transition-duration) var(--theme-transition-easing),
+    background-image var(--theme-transition-duration) var(--theme-transition-easing),
+    border-color var(--theme-transition-duration) var(--theme-transition-easing),
+    outline-color var(--theme-transition-duration) var(--theme-transition-easing),
+    text-decoration-color var(--theme-transition-duration) var(--theme-transition-easing),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-easing),
+    opacity var(--theme-transition-duration) var(--theme-transition-easing),
+    filter var(--theme-transition-duration) var(--theme-transition-easing),
+    -webkit-backdrop-filter var(--theme-transition-duration) var(--theme-transition-easing),
+    backdrop-filter var(--theme-transition-duration) var(--theme-transition-easing),
+    -webkit-mask-image var(--theme-transition-duration) var(--theme-transition-easing),
+    mask-image var(--theme-transition-duration) var(--theme-transition-easing),
+    scrollbar-color var(--theme-transition-duration) var(--theme-transition-easing) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.theme-transition,
+  :root.theme-transition *,
+  :root.theme-transition *::before,
+  :root.theme-transition *::after {
+    transition: none !important;
+  }
+}
+
+.highlight {
+  position: relative;
+}
+
+.highlight .code .copy-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: block;
+  padding: 0 0.55rem;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text-p2);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, color 0.18s ease, background 0.18s ease;
+  user-select: none;
+}
+
+.highlight:hover .code .copy-btn,
+.highlight .code .copy-btn:focus,
+.highlight .code .copy-btn.success,
+.highlight .code .copy-btn.warning {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.highlight:hover .code::before {
+  visibility: hidden;
+}
+
+.highlight .code .copy-btn.success {
+  background: #30a46c;
+  color: #fff;
+}
+
+.highlight .code .copy-btn.warning {
+  background: #f59e0b;
+  color: #fff;
+}
+
+#comments .cmt-body.giscus,
+#comments .cmt-body.giscus .giscus,
+#comments .cmt-body.giscus .giscus-frame {
+  width: 100%;
+}
+
+#comments .cmt-body.giscus .giscus-frame {
+  display: block;
+  min-height: 150px;
+  border: 0;
+}
+
+:root[data-theme="dark"] body > .sitebg {
+  background-color: #111820;
+  filter: saturate(0.8) brightness(0.72);
+}
+
+:root[data-theme="dark"] body > .sitebg .siteblur,
+:root[data-theme="dark"] body > .sitebg .siteblur:hover {
+  /* 与浅色模式保持相同的渐变层结构，主题切换时 background-image 才能平滑插值 */
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0), transparent 30rem),
+    linear-gradient(rgba(17, 24, 32, 0.72), rgba(17, 24, 32, 0.82));
+}
+
+:root[data-theme="dark"] .l_body .l_left {
+  background: transparent;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] .l_body .l_left .leftbar-container,
+:root[data-theme="dark"] .l_body.content article.md-text.content {
+  background: rgba(17, 24, 32, 0.12);
+}
+
+:root[data-theme="dark"] .l_body .l_left .leftbar-container {
+  /* 比主题卡片略浅一点，避免深色侧边栏整块颜色过深 */
+  background: rgba(255, 255, 255, 0.113);
+  /* 深色侧边栏的磨砂玻璃：与浅色模式使用相同的模糊强度 */
+  backdrop-filter: saturate(120%) blur(16px);
+  -webkit-backdrop-filter: saturate(120%) blur(16px);
+}
+
+:root[data-theme="dark"] .l_body .l_left .sidebg {
+  display: none;
+}
+
+:root[data-theme="dark"] .l_body .l_left .leftbar-container > .widgets {
+  /* 不透明遮罩等价于浅色模式的渐隐遮罩，但结构一致，切换时可插值 */
+  mask: linear-gradient(white, 90%, white);
+  -webkit-mask: linear-gradient(white, 90%, white);
+}
+
+:root[data-theme="dark"] .l_body .l_left .leftbar-container::before {
+  background: transparent;
+  box-shadow: none;
+  mask: none;
+  -webkit-mask: none;
+}
+
+:root[data-theme="dark"] .l_body .l_left .leftbar-container::after {
+  background: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body > .sitebg {
+    background-color: #111820;
+    filter: saturate(0.8) brightness(0.72);
+  }
+
+  :root:not([data-theme]) body > .sitebg .siteblur,
+  :root:not([data-theme]) body > .sitebg .siteblur:hover {
+    /* 与浅色模式保持相同的渐变层结构，主题切换时 background-image 才能平滑插值 */
+    background:
+      radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0), transparent 30rem),
+      linear-gradient(rgba(17, 24, 32, 0.72), rgba(17, 24, 32, 0.82));
+  }
+
+  :root:not([data-theme]) .l_body .l_left {
+    background: transparent;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.16);
+  }
+
+  :root:not([data-theme]) .l_body .l_left .leftbar-container,
+  :root:not([data-theme]) .l_body.content article.md-text.content {
+    background: rgba(17, 24, 32, 0.12);
+  }
+
+  :root:not([data-theme]) .l_body .l_left .leftbar-container {
+    background: rgba(255, 255, 255, 0.35);
+    /* 跟随系统深色时与上方深色规则保持一致：同样的浅色磨砂与模糊强度 */
+    backdrop-filter: saturate(120%) blur(16px);
+    -webkit-backdrop-filter: saturate(120%) blur(16px);
+  }
+
+  :root:not([data-theme]) .l_body .l_left .sidebg {
+    display: none;
+  }
+
+  :root:not([data-theme]) .l_body .l_left .leftbar-container > .widgets {
+    /* 不透明遮罩等价于浅色模式的渐隐遮罩，但结构一致，切换时可插值 */
+    mask: linear-gradient(white, 90%, white);
+    -webkit-mask: linear-gradient(white, 90%, white);
+  }
+
+  :root:not([data-theme]) .l_body .l_left .leftbar-container::before {
+    background: transparent;
+    box-shadow: none;
+    mask: none;
+    -webkit-mask: none;
+  }
+
+  :root:not([data-theme]) .l_body .l_left .leftbar-container::after {
+    background: transparent;
+  }
+}
+
+/* 手机端侧边栏是覆盖在正文上的抽屉。深色模式下给它一个不透明深色底，
+   否则正文会从半透明侧边栏下透出，导致侧边栏文字难以辨认。 */
+@media screen and (max-width: 667px) {
+  :root[data-theme="dark"] .l_body .l_left {
+    background: var(--background);
+  }
+}
+
+@media screen and (max-width: 667px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .l_body .l_left {
+    background: var(--background);
+  }
+}
